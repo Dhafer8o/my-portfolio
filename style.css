@@ -1,4 +1,5 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+/* Inter for Latin text; Cairo covers Arabic glyphs (the browser picks per character) */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800&display=swap");
 
 /* =========================================================
    Theme tokens: dark is the default, .light-theme on <html> swaps them
@@ -11,8 +12,6 @@
     --surface: #161a20;
     --surface_2: #1c2129;
     --border: rgba(255, 255, 255, 0.08);
-    --input_bg: #1c2129;
-    --input_text: #f1f5f9;
     --link_color: #e2e8f0;
     --nav_bg: rgba(15, 17, 21, 0.7);
     --nav_bg_scrolled: rgba(15, 17, 21, 0.92);
@@ -38,8 +37,6 @@
     --surface: #ffffff;
     --surface_2: #eef2f5;
     --border: rgba(15, 23, 42, 0.08);
-    --input_bg: #f1f4f7;
-    --input_text: #0f172a;
     --link_color: #1e293b;
     --nav_bg: rgba(255, 255, 255, 0.7);
     --nav_bg_scrolled: rgba(255, 255, 255, 0.92);
@@ -64,7 +61,7 @@
     padding: 0;
     text-decoration: none;
     list-style: none;
-    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-family: "Inter", "Cairo", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 html {
@@ -92,9 +89,7 @@ img {
 }
 
 a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-textarea:focus-visible {
+button:focus-visible {
     outline: 2px solid var(--accent_text);
     outline-offset: 3px;
 }
@@ -291,6 +286,79 @@ nav a.active {
     color: var(--accent_text);
 }
 
+/* Language switch: a round button showing the target language's letter (ع / EN) */
+.lang-toggle {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    margin-inline-start: 8px;
+    padding: 0;
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--accent_text);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    /* Not "all": that would also animate the visibility inherited from the mobile drawer */
+    transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.lang-toggle[lang="ar"] {
+    font-size: 16px;
+    padding-bottom: 3px; /* the Arabic glyph sits high; nudge it to the optical center */
+}
+
+.lang-toggle:hover {
+    background: var(--accent_gradient);
+    border-color: transparent;
+    color: #fff;
+    box-shadow: var(--glow);
+}
+
+/* Mobile menu button and the dimmed backdrop behind the drawer (both mobile only) */
+.menu-toggle {
+    display: none;
+    position: relative;
+    z-index: 2; /* stays clickable above the open drawer */
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background-color: var(--surface);
+    color: var(--p_color);
+    font-size: 19px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.menu-toggle:hover {
+    color: var(--accent_text);
+    border-color: var(--accent);
+}
+
+.nav-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.nav-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
 /* =========================================================
    Hero
    ========================================================= */
@@ -357,7 +425,7 @@ nav a.active {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    margin-right: 10px;
+    margin-inline-end: 10px;
     padding: 14px 30px;
     border-radius: 999px;
     background: var(--accent_gradient);
@@ -486,23 +554,27 @@ nav a.active {
 .about,
 .services,
 .projects,
+.designs,
 .contact {
     padding: 110px 0;
 }
 
+/* Sections alternate between the two background shades */
 .about,
-.projects {
+.projects,
+.contact {
     background-color: var(--surface);
 }
 
 .services,
-.contact {
+.designs {
     background-color: var(--bg_color);
 }
 
 .about .container,
 .services .container,
 .projects .container,
+.designs .container,
 .contact .container {
     flex-direction: column;
     align-items: stretch;
@@ -573,7 +645,7 @@ nav a.active {
     content: "";
     position: absolute;
     top: 0;
-    left: 0;
+    inset-inline-start: 0;
     width: 0;
     height: 3px;
     background: var(--accent_gradient);
@@ -631,13 +703,33 @@ nav a.active {
     margin: -30px 0 50px;
 }
 
+/* Slider track: a horizontal scroll-snap row, three cards per view on desktop.
+   The padding leaves room for the hover lift and shadows; the negative margin cancels it out. */
 .project-cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    display: flex;
     gap: 30px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 8px;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    padding: 12px 8px 30px;
+    margin: -12px -8px -30px;
+}
+
+.project-cards::-webkit-scrollbar {
+    display: none;
+}
+
+.project-cards:focus-visible {
+    outline: 2px solid var(--accent_text);
+    outline-offset: 2px;
+    border-radius: var(--radius);
 }
 
 .project-card {
+    flex: 0 0 calc((100% - 60px) / 3);
+    scroll-snap-align: start;
     display: flex;
     flex-direction: column;
     background-color: var(--bg_color);
@@ -681,6 +773,41 @@ nav a.active {
 
 .project-card:nth-child(3) .project-thumb {
     background: linear-gradient(135deg, #0891b2, #0b3b37);
+}
+
+/* Multi-color thumb for the Color Palette Generator card (overrides the nth-child gradients) */
+.project-card .project-thumb.thumb-palette {
+    background: linear-gradient(90deg, #e1f5fe 0 20%, #81d4fa 20% 40%, #29b6f6 40% 60%, #667eea 60% 80%, #764ba2 80% 100%);
+    color: #fff;
+    text-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+.project-card .project-thumb.thumb-okta {
+    background: linear-gradient(135deg, #7c3aed, #312e81);
+}
+
+.project-card .project-thumb.thumb-youtube {
+    background: linear-gradient(135deg, #ff0000, #5c0000);
+}
+
+.project-card .project-thumb.thumb-wax {
+    background: linear-gradient(135deg, #a02835, #1a1a1a);
+}
+
+.project-card .project-thumb.thumb-x {
+    background: linear-gradient(135deg, #1d9bf0, #000000);
+}
+
+.project-card .project-thumb.thumb-quiz {
+    background: linear-gradient(135deg, #e86a33, #7a2e0e);
+}
+
+.project-card .project-thumb.thumb-lugx {
+    background: linear-gradient(135deg, #0171f9, #ee626b);
+}
+
+.project-card .project-thumb.thumb-kanban {
+    background: linear-gradient(135deg, #4a6cf7, #1e2a78);
 }
 
 .project-thumb i,
@@ -788,70 +915,478 @@ nav a.active {
     transform: translateY(-2px);
 }
 
+/* Slider controls: prev button, dots, next button */
+.slider-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 36px;
+}
+
+.slider-btn {
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background-color: var(--bg_color);
+    color: var(--p_color);
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.slider-btn:hover:not(:disabled) {
+    background: var(--accent_gradient);
+    border-color: transparent;
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: var(--glow);
+}
+
+.slider-btn:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+/* Chevrons point the other way in right-to-left layouts */
+:root[dir="rtl"] .slider-btn i {
+    transform: scaleX(-1);
+}
+
+.slider-dots {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.slider-dot {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border: none;
+    border-radius: 999px;
+    background-color: var(--surface_2);
+    cursor: pointer;
+    transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.slider-dot:hover {
+    background-color: var(--accent);
+}
+
+.slider-dot.active {
+    width: 28px;
+    background: var(--accent_gradient);
+}
+
+/* =========================================================
+   Designs gallery and lightbox
+   ========================================================= */
+
+/* Two per row so an even number of designs never leaves one card alone */
+.design-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+.design-card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+/* An odd card out on the last row sits centred at the same size, not alone at the start */
+.design-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 15px);
+}
+
+.design-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--accent);
+    box-shadow: var(--shadow_hover);
+}
+
+.design-thumb {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    padding: 0;
+    border: none;
+    overflow: hidden;
+    background-color: var(--surface_2);
+    cursor: zoom-in;
+}
+
+.design-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    transition: transform 0.5s ease;
+}
+
+.design-card:hover .design-thumb img {
+    transform: scale(1.05);
+}
+
+/* Magnifier badge that fades in over the image on hover */
+.design-zoom {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.35);
+    color: #fff;
+    font-size: 28px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.design-thumb:hover .design-zoom,
+.design-thumb:focus-visible .design-zoom {
+    opacity: 1;
+}
+
+.design-card figcaption {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 24px;
+}
+
+.design-card h3 {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.design-card p {
+    font-size: 15px;
+    color: var(--muted);
+}
+
+.lightbox {
+    max-width: 94vw;
+    max-height: 94vh;
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background-color: var(--surface);
+    color: var(--p_color);
+    box-shadow: var(--shadow_hover);
+    overflow: hidden;
+}
+
+.lightbox::backdrop {
+    background: rgba(0, 0, 0, 0.8);
+}
+
+.lightbox img {
+    max-width: 94vw;
+    max-height: calc(94vh - 56px);
+    object-fit: contain;
+}
+
+.lightbox-caption {
+    padding: 16px 20px;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* Multi-screen design (data-gallery): a badge with the screen count and device/mode tags */
+.design-badge {
+    position: absolute;
+    bottom: 16px;
+    inset-inline-start: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.65);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.design-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.design-tags li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background-color: var(--surface_2);
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.lightbox-stage {
+    position: relative;
+}
+
+.lightbox.is-gallery {
+    width: 94vw;
+    height: 94vh;
+}
+
+.lightbox.is-gallery[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+.lightbox.is-gallery .lightbox-stage {
+    flex: 1;
+    min-height: 0;
+    background-color: var(--surface_2);
+}
+
+.lightbox.is-gallery .lightbox-view {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: auto;
+}
+
+.lightbox.is-gallery .lightbox-view img {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+/* Tall full-page screenshots fill the width and scroll */
+.lightbox.is-gallery.is-tall .lightbox-view {
+    align-items: flex-start;
+}
+
+.lightbox.is-gallery.is-tall:not(.is-mobile) .lightbox-view img {
+    width: 100%;
+    max-height: none;
+}
+
+/* Mobile screens show at phone width and scroll, so full-page screens stay readable */
+.lightbox.is-mobile .lightbox-view {
+    align-items: flex-start;
+}
+
+.lightbox.is-mobile .lightbox-view img {
+    width: min(390px, 100%);
+    max-height: none;
+    margin: auto;
+}
+
+.lightbox-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    padding: 12px 64px;
+    border-bottom: 1px solid var(--border);
+}
+
+.lightbox-toolbar[hidden],
+.lightbox-switch[hidden],
+.lightbox-nav[hidden],
+.lightbox-counter[hidden] {
+    display: none;
+}
+
+.lightbox-switch {
+    display: inline-flex;
+    gap: 4px;
+    padding: 4px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background-color: var(--surface_2);
+}
+
+.lightbox-switch button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border: none;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.lightbox-switch button:hover {
+    color: var(--p_color);
+}
+
+.lightbox-switch button[aria-pressed="true"] {
+    background: var(--accent_gradient);
+    color: #fff;
+}
+
+.lightbox-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.lightbox-nav:hover {
+    background: var(--accent_gradient);
+}
+
+.lightbox-prev {
+    inset-inline-start: 12px;
+}
+
+.lightbox-next {
+    inset-inline-end: 12px;
+}
+
+[dir="rtl"] .lightbox-nav i {
+    transform: scaleX(-1);
+}
+
+.lightbox-counter {
+    display: inline-block;
+    direction: ltr;
+    margin-inline-start: 8px;
+    color: var(--muted);
+    font-weight: 400;
+}
+
+.lightbox-close {
+    z-index: 1;
+    position: absolute;
+    top: 12px;
+    inset-inline-end: 12px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.lightbox-close:hover {
+    background: var(--accent_gradient);
+}
+
 /* =========================================================
    Contact
    ========================================================= */
 
 .contact .container {
-    max-width: 680px;
+    max-width: 800px;
 }
 
-.contact form {
+/* Direct contact cards in a 2 x 2 grid (one column on phones) */
+.contact-info {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.contact-item {
     display: flex;
-    flex-direction: column;
-    gap: 16px;
-    padding: 36px;
-    background-color: var(--surface);
+    align-items: center;
+    gap: 14px;
+    padding: 18px;
+    background-color: var(--bg_color);
     border: 1px solid var(--border);
     border-radius: var(--radius);
     box-shadow: var(--shadow);
+    color: var(--p_color);
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-.contact form input,
-.contact form textarea {
-    width: 100%;
-    padding: 14px 16px;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    background-color: var(--input_bg);
-    color: var(--input_text);
-    font-size: 15px;
-    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+a.contact-item:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+    box-shadow: var(--shadow_hover);
 }
 
-.contact form textarea {
-    min-height: 150px;
-    resize: vertical;
+.contact-icon {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background-color: var(--tag_bg);
+    color: var(--accent_text);
+    font-size: 19px;
+    transition: all 0.3s ease;
 }
 
-.contact form input::placeholder,
-.contact form textarea::placeholder {
+a.contact-item:hover .contact-icon {
+    background: var(--accent_gradient);
+    color: #fff;
+}
+
+.contact-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.contact-label {
+    font-size: 13px;
     color: var(--muted);
 }
 
-.contact form input:focus,
-.contact form textarea:focus {
-    outline: none;
-    border-color: var(--accent);
-    box-shadow: 0 0 0 4px var(--tag_bg);
-}
-
-.contact form button {
-    padding: 15px;
-    border: none;
-    border-radius: 10px;
-    background: var(--accent_gradient);
-    color: #fff;
-    font-size: 16px;
+.contact-value {
+    font-size: 15px;
     font-weight: 600;
-    cursor: pointer;
-    box-shadow: var(--glow);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow-wrap: anywhere;
 }
 
-.contact form button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 16px 36px rgba(16, 192, 192, 0.35);
+/* Keep LTR values (email, phone) aligned with the label in Arabic */
+:root[dir="rtl"] .contact-value[dir="ltr"] {
+    text-align: right;
 }
 
 /* =========================================================
@@ -953,12 +1488,31 @@ nav a.active {
 }
 
 /* =========================================================
+   Arabic: letter-spacing and tight line-height break up Arabic script
+   ========================================================= */
+
+:root[lang="ar"] .hero .content h1 {
+    letter-spacing: 0;
+    line-height: 1.4;
+}
+
+:root[lang="ar"] h2,
+:root[lang="ar"] .project-meta,
+:root[lang="ar"] .tech-tags li {
+    letter-spacing: 0;
+}
+
+/* =========================================================
    Responsive: keep these blocks last so they override the base rules
    ========================================================= */
 
 @media (max-width: 992px) {
     .hero .container {
         gap: 40px;
+    }
+
+    .project-card {
+        flex-basis: calc((100% - 30px) / 2);
     }
 
     .hero .image img {
@@ -968,7 +1522,7 @@ nav a.active {
 
 @media (max-width: 768px) {
     html {
-        scroll-padding-top: 170px;
+        scroll-padding-top: 90px;
     }
 
     .container {
@@ -977,10 +1531,21 @@ nav a.active {
         padding: 0 20px;
     }
 
+    /* Solid background instead of blur: backdrop-filter would trap the
+       position: fixed drawer inside the nav bar */
     nav {
-        flex-direction: column;
-        gap: 10px;
         padding: 12px 16px;
+        background: var(--nav_bg_scrolled);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+
+    body.menu-open {
+        overflow: hidden;
+    }
+
+    .menu-toggle {
+        display: flex;
     }
 
     header.active nav {
@@ -996,21 +1561,55 @@ nav a.active {
         height: 38px;
     }
 
+    /* The links become a drawer that slides in from the end side (right in LTR, left in RTL) */
     .links {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 4px;
-        width: 100%;
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        inset-inline-end: 0;
+        z-index: 1;
+        width: min(290px, 82vw);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        padding: 88px 20px 24px;
+        overflow-y: auto;
+        background-color: var(--surface);
+        border-inline-start: 1px solid var(--border);
+        box-shadow: var(--shadow_hover);
+        transform: translateX(100%);
+        visibility: hidden;
+        transition: transform 0.35s ease, visibility 0.35s ease;
+    }
+
+    :root[dir="rtl"] .links {
+        transform: translateX(-100%);
+    }
+
+    .links.open,
+    :root[dir="rtl"] .links.open {
+        transform: none;
+        visibility: visible;
     }
 
     .links a {
-        font-size: 14px;
-        padding: 6px 10px;
+        font-size: 16px;
+        padding: 12px 16px;
+        border-radius: 10px;
+    }
+
+    /* In the drawer the active link gets a tinted row instead of the underline */
+    nav a::after {
+        display: none;
+    }
+
+    nav a.active {
+        background-color: var(--tag_bg);
     }
 
     .hero {
         min-height: auto;
-        padding: 180px 0 70px;
+        padding: 120px 0 70px;
     }
 
     /* Show the photo above the text on phones */
@@ -1032,7 +1631,7 @@ nav a.active {
     }
 
     .hero .btn {
-        margin-right: 0;
+        margin-inline-end: 0;
         width: 100%;
         justify-content: center;
     }
@@ -1053,8 +1652,35 @@ nav a.active {
     .about,
     .services,
     .projects,
+    .designs,
     .contact {
         padding: 80px 0;
+    }
+
+    .design-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .design-card:last-child:nth-child(odd) {
+        width: auto;
+        justify-self: stretch;
+    }
+
+    .lightbox-toolbar {
+        justify-content: flex-start;
+        gap: 8px;
+        padding-inline: 12px 60px;
+    }
+
+    .lightbox-switch button {
+        padding: 6px 10px;
+        font-size: 13px;
+    }
+
+    .lightbox-nav {
+        width: 38px;
+        height: 38px;
+        font-size: 15px;
     }
 
     h2 {
@@ -1065,13 +1691,39 @@ nav a.active {
         margin: -20px 0 40px;
     }
 
-    .project-cards,
     .service-cards {
         grid-template-columns: 1fr;
     }
 
-    .contact form {
-        padding: 24px;
+    /* One card per view, with the next one peeking in to hint at swiping */
+    .project-cards {
+        gap: 16px;
+    }
+
+    .project-card {
+        flex-basis: 88%;
+    }
+
+    .slider-controls {
+        margin-top: 28px;
+        gap: 12px;
+    }
+
+    .slider-btn {
+        width: 42px;
+        height: 42px;
+    }
+
+    .lang-toggle {
+        align-self: flex-start;
+        width: 36px;
+        height: 36px;
+        margin: 14px 0 0;
+        margin-inline-start: 16px;
+    }
+
+    .contact-info {
+        grid-template-columns: 1fr;
     }
 
     .footer .container {

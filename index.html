@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
 </head>
 <body>
-    
+
     <div class="bg-lines">
          <span></span>
          <span></span>
@@ -28,47 +28,54 @@
     <header>
         <div class="container">
             <nav>
-                <img src="imags/logo.png" alt="Logo" class="logo">
-                <div class="links">
-                    <a class="active" href="#home">Home</a>
-                    <a href="#about">About</a>
-                    <a href="#services">Services</a>
-                    <a href="#projects">Projects</a>
-                    <a href="#contact">Contact</a>
+                <img src="imags/logo.png" alt="Logo" data-i18n-alt="nav.logoAlt" class="logo">
+                <div class="links" id="nav-links">
+                    <a class="active" href="#home" data-i18n="nav.home">Home</a>
+                    <a href="#about" data-i18n="nav.about">About</a>
+                    <a href="#services" data-i18n="nav.services">Services</a>
+                    <a href="#projects" data-i18n="nav.projects">Projects</a>
+                    <a href="#designs" data-i18n="nav.designs">Designs</a>
+                    <a href="#contact" data-i18n="nav.contact">Contact</a>
+                    <button class="lang-toggle" type="button" lang="ar" aria-label="Switch to Arabic" title="Switch to Arabic">ع</button>
                 </div>
+                <!-- Mobile only: opens .links as a slide-in drawer -->
+                <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+                    <i class="fas fa-bars"></i>
+                </button>
             </nav>
         </div>
+        <div class="nav-overlay"></div>
     </header>
 
     <div class="hero" id="home">
         <div class="container">
             <div class="content">
-                <h1>Hi, I'm <span>Dhafer Ahmed Alhamad</span></h1>
-                <p class="role">Web Developer &amp; UI/UX Designer</p>
-                <p>I design and build clean, responsive websites, taking ideas from Figma mockups to working interfaces in HTML, CSS, and JavaScript.</p>
+                <h1 data-i18n="hero.title">Hi, I'm <span>Dhafer Ahmed Alhamad</span></h1>
+                <p class="role" data-i18n="hero.role">Web Developer &amp; UI/UX Designer</p>
+                <p data-i18n="hero.text">I design and build clean, responsive websites, taking ideas from Figma mockups to working interfaces in HTML, CSS, and JavaScript.</p>
                  <div class="social-icons">
-                     <a href="#projects" class="btn">View My Work</a>
+                     <a href="#projects" class="btn" data-i18n="hero.cta">View My Work</a>
                     <a href="https://www.linkedin.com/in/%D8%B8%D8%A7%D9%81%D8%B1-%D8%A3%D8%AD%D9%85%D8%AF-%D8%A7%D9%84%D8%AD%D9%85%D8%AF-5b80382a6/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
                     <a href="https://github.com/dha80" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><i class="fab fa-github"></i></a>
-                    <a href="https://profile.tuwaiq.edu.sa/dhafer.com/public/overview" target="_blank" rel="noopener noreferrer" aria-label="Tuwaiq Academy profile" title="Tuwaiq Academy | أكاديمية طويق"><i class="fas fa-graduation-cap"></i></a>
+                    <a href="https://profile.tuwaiq.edu.sa/dhafer.com/public/overview" target="_blank" rel="noopener noreferrer" aria-label="Tuwaiq Academy profile" data-i18n-aria-label="hero.tuwaiq" title="Tuwaiq Academy | أكاديمية طويق"><i class="fas fa-graduation-cap"></i></a>
                 </div>
                 <div class="cv-buttons">
-                    <a href="cv/Dhafer-Alhamad-CV-EN.pdf" download><i class="fas fa-download"></i> Download CV (EN)</a>
+                    <a href="cv/Dhafer-Alhamad-CV-EN.pdf" download><i class="fas fa-download"></i> <span data-i18n="hero.cvEn">Download CV (EN)</span></a>
                     <a href="cv/Dhafer-Alhamad-CV-AR.pdf" download lang="ar"><i class="fas fa-download"></i> السيرة الذاتية (عربي)</a>
                 </div>
             </div>
 
             <div class="image">
-                <img src="imags/mypc.jpeg" alt="Dhafer Ahmed Alhamad's profile picture">
+                <img src="imags/mypc.jpeg" alt="Dhafer Ahmed Alhamad's profile picture" data-i18n-alt="hero.photoAlt">
             </div>
         </div>
     </div>
 
     <div class="about" id="about">
         <div class="container">
-            <h2>About Me</h2>
-            <p>I'm a web developer and UI/UX designer who enjoys turning ideas into user-friendly websites. I design interfaces in Figma, build them with HTML, CSS, and JavaScript, and use generative AI tools to speed up my workflow. I'm always learning new technologies to sharpen my skills.</p>
-            <ul class="skills" aria-label="Skills">
+            <h2 data-i18n="about.title">About Me</h2>
+            <p data-i18n="about.text">I'm a web developer and UI/UX designer who enjoys turning ideas into user-friendly websites. I design interfaces in Figma, build them with HTML, CSS, and JavaScript, and use generative AI tools to speed up my workflow. I'm always learning new technologies to sharpen my skills.</p>
+            <ul class="skills" aria-label="Skills" data-i18n-aria-label="about.skills">
                 <li>HTML5</li>
                 <li>CSS3</li>
                 <li>JavaScript</li>
@@ -76,29 +83,29 @@
                 <li>Node.js</li>
                 <li>SQL</li>
                 <li>Figma</li>
-                <li>Generative AI</li>
+                <li data-i18n="about.genai">Generative AI</li>
             </ul>
         </div>
     </div>
 
     <div class="services" id="services">
         <div class="container">
-            <h2>Services</h2>
+            <h2 data-i18n="services.title">Services</h2>
             <div class="service-cards">
                 <div class="card">
                     <div class="card-icon"><i class="fas fa-code"></i></div>
-                    <h3>Web Development</h3>
-                    <p>Building complete websites: responsive front ends with HTML5, CSS3, and JavaScript, backed by PHP, Node.js, and SQL databases.</p>
+                    <h3 data-i18n="services.web.title">Web Development</h3>
+                    <p data-i18n="services.web.text">Building complete websites: responsive front ends with HTML5, CSS3, and JavaScript, backed by PHP, Node.js, and SQL databases.</p>
                 </div>
                 <div class="card">
                     <div class="card-icon"><i class="fas fa-pen-nib"></i></div>
-                    <h3>UI/UX Design</h3>
-                    <p>Designing intuitive interfaces and user flows in Figma, from wireframes to polished prototypes.</p>
+                    <h3 data-i18n="services.ux.title">UI/UX Design</h3>
+                    <p data-i18n="services.ux.text">Designing intuitive interfaces and user flows in Figma, from wireframes to polished prototypes.</p>
                 </div>
                 <div class="card">
                     <div class="card-icon"><i class="fas fa-mobile-screen-button"></i></div>
-                    <h3>Responsive Web Design</h3>
-                    <p>Making sure every layout looks and works great on phones, tablets, and desktops.</p>
+                    <h3 data-i18n="services.responsive.title">Responsive Web Design</h3>
+                    <p data-i18n="services.responsive.text">Making sure every layout looks and works great on phones, tablets, and desktops.</p>
                 </div>
             </div>
         </div>
@@ -106,43 +113,44 @@
 
     <div class="projects" id="projects">
         <div class="container">
-            <h2>Projects</h2>
-            <p class="section-subtitle">A selection of things I've designed and built.</p>
+            <h2 data-i18n="projects.title">Projects</h2>
+            <p class="section-subtitle" data-i18n="projects.subtitle">A selection of things I've designed and built.</p>
 
             <!-- To use a real screenshot, replace the icon inside .project-thumb with
                  <img src="imags/your-image.jpg" alt="...">.
                  To add buttons, put this inside .project-body after the tags:
                  <div class="project-links">
-                     <a href="URL" class="btn-demo" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square"></i> Live Demo</a>
+                     <a href="URL" class="btn-demo" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square"></i> <span data-i18n="projects.liveDemo">Live Demo</span></a>
                      <a href="URL" class="btn-github" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
                  </div> -->
-            <div class="project-cards">
+            <div class="slider" role="region" aria-roledescription="carousel" aria-label="Projects" data-i18n-aria-label="projects.title">
+            <div class="project-cards" tabindex="0">
                 <article class="project-card">
-                    <div class="project-thumb" role="img" aria-label="5DCIT company website">
+                    <div class="project-thumb" role="img" aria-label="5DCIT company website" data-i18n-aria-label="p.5dcit.thumb">
                         <i class="fas fa-building"></i>
                     </div>
                     <div class="project-body">
-                        <span class="project-meta">Cooperative Training · 2023</span>
-                        <h3>5DCIT Company Website</h3>
-                        <p>Designed and built responsive pages for Fifth Dimension IT's official website: Home, About Us, Testimonials, and the product showcase pages for Tahdir, Qiyadah, Furusia, and Mersal.</p>
-                        <ul class="tech-tags" aria-label="Tech stack">
+                        <span class="project-meta" data-i18n="p.5dcit.meta">Cooperative Training · 2023</span>
+                        <h3 data-i18n="p.5dcit.title">5DCIT Company Website</h3>
+                        <p data-i18n="p.5dcit.text">Designed and built responsive pages for Fifth Dimension IT's official website: Home, About Us, Testimonials, and the product showcase pages for Tahdir, Qiyadah, Furusia, and Mersal.</p>
+                        <ul class="tech-tags" aria-label="Tech stack" data-i18n-aria-label="projects.techStack">
                             <li>HTML5</li>
                             <li>CSS3</li>
                             <li>PHP</li>
-                            <li>Responsive Design</li>
+                            <li data-i18n="projects.responsiveTag">Responsive Design</li>
                         </ul>
                     </div>
                 </article>
 
                 <article class="project-card">
-                    <div class="project-thumb" role="img" aria-label="Esteraha booking app">
+                    <div class="project-thumb" role="img" aria-label="Esteraha booking app" data-i18n-aria-label="p.esteraha.thumb">
                         <i class="fas fa-calendar-check"></i>
                     </div>
                     <div class="project-body">
-                        <span class="project-meta">Mobile App · 2023</span>
-                        <h3>Esteraha: Resort &amp; Chalet Booking</h3>
-                        <p>A booking app for resorts and chalets with user sign-in, multi-criteria search, an interactive booking calendar, payment gateways, and a revenue dashboard for owners. I mapped the use cases and designed the UX in Figma first.</p>
-                        <ul class="tech-tags" aria-label="Tech stack">
+                        <span class="project-meta" data-i18n="p.esteraha.meta">Mobile App · 2023</span>
+                        <h3 data-i18n="p.esteraha.title">Esteraha: Resort &amp; Chalet Booking</h3>
+                        <p data-i18n="p.esteraha.text">A booking app for resorts and chalets with user sign-in, multi-criteria search, an interactive booking calendar, payment gateways, and a revenue dashboard for owners. I mapped the use cases and designed the UX in Figma first.</p>
+                        <ul class="tech-tags" aria-label="Tech stack" data-i18n-aria-label="projects.techStack">
                             <li>Flutter</li>
                             <li>Dart</li>
                             <li>FlutterFlow</li>
@@ -152,46 +160,395 @@
                 </article>
 
                 <article class="project-card">
-                    <div class="project-thumb" role="img" aria-label="Personal portfolio website">
-                        <i class="fas fa-laptop-code"></i>
+                    <div class="project-thumb thumb-okta" role="img" aria-label="Okta school management website" data-i18n-aria-label="p.okta.thumb">
+                        <i class="fas fa-school"></i>
                     </div>
                     <div class="project-body">
-                        <span class="project-meta">Personal Project · 2026</span>
-                        <h3>Personal Portfolio</h3>
-                        <p>This website: a responsive, framework-free portfolio with dark and light themes, smooth scrolling navigation, and downloadable CVs in English and Arabic.</p>
-                        <ul class="tech-tags" aria-label="Tech stack">
+                        <span class="project-meta" data-i18n="p.okta.meta">UI/UX Design · 2026</span>
+                        <h3 data-i18n="p.okta.title">Okta: School Management Website</h3>
+                        <p data-i18n="p.okta.text">Designed in Figma for Tahdir: the website for Okta, a school management platform, from page layouts to a final interface ready for development.</p>
+                        <ul class="tech-tags" aria-label="Tech stack" data-i18n-aria-label="projects.techStack">
+                            <li>Figma</li>
+                            <li>UI/UX</li>
+                            <li data-i18n="p.okta.tagWeb">Web Design</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-thumb thumb-palette" role="img" aria-label="Color Palette Generator" data-i18n-aria-label="p.palette.title">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <div class="project-body">
+                        <span class="project-meta" data-i18n="p.meta.webTool">Open Source · Web Tool</span>
+                        <h3 data-i18n="p.palette.title">Color Palette Generator</h3>
+                        <p data-i18n="p.palette.text">A lightweight tool for designers and developers: generate a fresh 5-color palette with one click and copy any HEX code to the clipboard instantly, with visual feedback on copy.</p>
+                        <ul class="tech-tags" aria-label="Tech stack" data-i18n-aria-label="projects.techStack">
                             <li>HTML</li>
                             <li>CSS</li>
                             <li>JavaScript</li>
                         </ul>
+                        <div class="project-links">
+                            <a href="https://dha80.github.io/color-palette-generator/" class="btn-demo" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square"></i> <span data-i18n="projects.liveDemo">Live Demo</span></a>
+                            <a href="https://github.com/dha80/color-palette-generator" class="btn-github" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
+                        </div>
                     </div>
                 </article>
+
+                <article class="project-card">
+                    <div class="project-thumb thumb-kanban" role="img" aria-label="Kanban Board" data-i18n-aria-label="p.kanban.title">
+                        <i class="fas fa-table-columns"></i>
+                    </div>
+                    <div class="project-body">
+                        <span class="project-meta" data-i18n="p.meta.webApp">Open Source · Web App</span>
+                        <h3 data-i18n="p.kanban.title">Kanban Board</h3>
+                        <p data-i18n="p.kanban.text">A task board for organizing work across To Do, In Progress, and Done. Add and delete tasks, move them by drag and drop or with arrow buttons on touch screens, and pick up where you left off: tasks are saved in the browser.</p>
+                        <ul class="tech-tags" aria-label="Tech stack" data-i18n-aria-label="projects.techStack">
+                            <li>HTML</li>
+                            <li>CSS</li>
+                            <li>JavaScript</li>
+                            <li>localStorage</li>
+                        </ul>
+                        <div class="project-links">
+                            <a href="https://dha80.github.io/Kanban-board/" class="btn-demo" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square"></i> <span data-i18n="projects.liveDemo">Live Demo</span></a>
+                            <a href="https://github.com/dha80/Kanban-board" class="btn-github" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-thumb thumb-lugx" role="img" aria-label="LUGX Gaming Store" data-i18n-aria-label="p.lugx.thumb">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <div class="project-body">
+                        <span class="project-meta" data-i18n="p.meta.landing">Open Source · Landing Page</span>
+                        <h3 data-i18n="p.lugx.title">LUGX Gaming Store</h3>
+                        <p data-i18n="p.lugx.text">A responsive gaming store landing page rebuilt from the LUGX design: a hero with live search, Trending and Most Played game grids, and instant filtering by game name or genre.</p>
+                        <ul class="tech-tags" aria-label="Tech stack" data-i18n-aria-label="projects.techStack">
+                            <li>HTML</li>
+                            <li>CSS</li>
+                            <li>JavaScript</li>
+                        </ul>
+                        <div class="project-links">
+                            <a href="https://dha80.github.io/logx/" class="btn-demo" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square"></i> <span data-i18n="projects.liveDemo">Live Demo</span></a>
+                            <a href="https://github.com/dha80/logx" class="btn-github" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-thumb thumb-quiz" role="img" aria-label="Quiz Game" data-i18n-aria-label="p.quiz.title">
+                        <i class="fas fa-circle-question"></i>
+                    </div>
+                    <div class="project-body">
+                        <span class="project-meta" data-i18n="p.meta.webGame">Open Source · Web Game</span>
+                        <h3 data-i18n="p.quiz.title">Quiz Game</h3>
+                        <p data-i18n="p.quiz.text">A timed quiz game: pick a category (General Knowledge or Web Development), answer against a 15-second clock with instant feedback, and try to beat your best score, which is saved per category. Questions and answers are shuffled every round.</p>
+                        <ul class="tech-tags" aria-label="Tech stack" data-i18n-aria-label="projects.techStack">
+                            <li>HTML</li>
+                            <li>CSS</li>
+                            <li>JavaScript</li>
+                            <li>localStorage</li>
+                        </ul>
+                        <div class="project-links">
+                            <a href="https://dha80.github.io/QUIZ-GAME/" class="btn-demo" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square"></i> <span data-i18n="projects.liveDemo">Live Demo</span></a>
+                            <a href="https://github.com/dha80/QUIZ-GAME" class="btn-github" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-thumb thumb-x" role="img" aria-label="X Clone" data-i18n-aria-label="p.x.thumb">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <div class="project-body">
+                        <span class="project-meta" data-i18n="p.x.meta">Open Source · Web App · RTL</span>
+                        <h3 data-i18n="p.x.title">X Clone (Arabic)</h3>
+                        <p data-i18n="p.x.text">A right-to-left Arabic clone of the X home feed: post tweets with a 280-character counter, like, retweet, reply, and delete, search by text or clickable hashtags, all saved in the browser and responsive down to an icon-only sidebar on small screens.</p>
+                        <ul class="tech-tags" aria-label="Tech stack" data-i18n-aria-label="projects.techStack">
+                            <li>HTML</li>
+                            <li>CSS</li>
+                            <li>JavaScript</li>
+                            <li>RTL</li>
+                            <li>localStorage</li>
+                        </ul>
+                        <div class="project-links">
+                            <a href="https://dha80.github.io/x/" class="btn-demo" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square"></i> <span data-i18n="projects.liveDemo">Live Demo</span></a>
+                            <a href="https://github.com/dha80/x" class="btn-github" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-thumb thumb-youtube" role="img" aria-label="YouTube Clone" data-i18n-aria-label="p.youtube.title">
+                        <i class="fas fa-circle-play"></i>
+                    </div>
+                    <div class="project-body">
+                        <span class="project-meta" data-i18n="p.meta.webApp">Open Source · Web App</span>
+                        <h3 data-i18n="p.youtube.title">YouTube Clone</h3>
+                        <p data-i18n="p.youtube.text">A YouTube home page clone: browse a responsive video grid, filter by topic chips or live search, and open videos in a watch view to like, save, or subscribe. Trending, Liked, Watch Later, and Subscriptions views all work and persist in the browser.</p>
+                        <ul class="tech-tags" aria-label="Tech stack" data-i18n-aria-label="projects.techStack">
+                            <li>HTML</li>
+                            <li>CSS</li>
+                            <li>JavaScript</li>
+                            <li>localStorage</li>
+                        </ul>
+                        <div class="project-links">
+                            <a href="https://dha80.github.io/youtube-clone/" class="btn-demo" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square"></i> <span data-i18n="projects.liveDemo">Live Demo</span></a>
+                            <a href="https://github.com/dha80/youtube-clone" class="btn-github" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-thumb thumb-wax" role="img" aria-label="Wax Pro car wash website" data-i18n-aria-label="p.wax.thumb">
+                        <i class="fas fa-car-side"></i>
+                    </div>
+                    <div class="project-body">
+                        <span class="project-meta" data-i18n="p.wax.meta">Website · RTL · 2026</span>
+                        <h3 data-i18n="p.wax.title">Wax Pro: Mobile Car Wash Website</h3>
+                        <p data-i18n="p.wax.text">A five-page Arabic website for a mobile car wash: wash packages and add-ons with a comparison table, a booking form that validates input, calculates an estimated price from car size, package, and extras as you choose, then sends the booking over WhatsApp, plus contact and reviews sections.</p>
+                        <ul class="tech-tags" aria-label="Tech stack" data-i18n-aria-label="projects.techStack">
+                            <li>PHP</li>
+                            <li>Bootstrap 5</li>
+                            <li>JavaScript</li>
+                            <li>RTL</li>
+                        </ul>
+                        <div class="project-links">
+                            <a href="https://github.com/dha80/wax_pro" class="btn-github" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-thumb" role="img" aria-label="Personal portfolio website" data-i18n-aria-label="p.portfolio.thumb">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <div class="project-body">
+                        <span class="project-meta" data-i18n="p.portfolio.meta">Personal Project · 2026</span>
+                        <h3 data-i18n="p.portfolio.title">Personal Portfolio</h3>
+                        <p data-i18n="p.portfolio.text">This website: a responsive, framework-free portfolio in English and Arabic, with dark and light themes, smooth scrolling navigation, a projects slider, and downloadable CVs in both languages.</p>
+                        <ul class="tech-tags" aria-label="Tech stack" data-i18n-aria-label="projects.techStack">
+                            <li>HTML</li>
+                            <li>CSS</li>
+                            <li>JavaScript</li>
+                        </ul>
+                        <div class="project-links">
+                            <a href="https://dha80.github.io/my-portfolio/" class="btn-demo" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square"></i> <span data-i18n="projects.liveDemo">Live Demo</span></a>
+                            <a href="https://github.com/dha80/my-portfolio" class="btn-github" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="slider-controls">
+                <button class="slider-btn slider-prev" type="button" aria-label="Previous projects" data-i18n-aria-label="slider.prev">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <div class="slider-dots"></div>
+                <button class="slider-btn slider-next" type="button" aria-label="Next projects" data-i18n-aria-label="slider.next">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
             </div>
         </div>
     </div>
 
-    <div class="contact" id="contact">
+    <div class="designs" id="designs">
         <div class="container">
-            <h2>Contact Me</h2>
-            <form>
-                <input type="text" placeholder="Your Name" required>
-                <input type="email" placeholder="Your Email" required>
-                <textarea placeholder="Your Message" required></textarea>
-                <button type="submit">Send Message</button>
-            </form>
+            <h2 data-i18n="designs.title">Designs</h2>
+            <p class="section-subtitle" data-i18n="designs.subtitle">UI designs I've created in Figma. Click a design to view it larger.</p>
+
+            <!-- To add a design: export a frame from Figma into imags/designs/ and copy one .design-card -->
+            <div class="design-cards">
+                <!-- A multi-screen design: data-gallery is the folder, holding {desktop,mobile}/{dark,light}/<screen>.jpg.
+                     data-desktop / data-mobile list the screen file names in order. -->
+                <figure class="design-card"
+                    data-gallery="imags/designs/bank-alhamad"
+                    data-desktop="01-splash 02-welcome 03-sign-in 04-sign-up 05-verify-email 06-about-you-empty 07-about-you 08-card-design 09-card-design-gold 10-categories 11-account-ready 12-home 13-home-full 14-side-menu 15-send-money-sheet 16-cards 17-card-details 18-cards-full 19-activity 20-activity-full 21-analytics 22-analytics-full 23-notifications 24-profile 25-settings 26-settings-full 27-help 28-terms"
+                    data-mobile="01-splash 02-welcome 03-sign-in 04-sign-up 05-verify-email 06-about-you-empty 07-about-you 08-card-design 09-card-design-gold 10-categories 11-account-ready 12-home 13-home-full 14-side-menu 15-quick-actions-menu 16-send-money-sheet 17-cards 18-card-details 19-cards-full 20-activity 21-activity-full 22-analytics 23-analytics-full 24-notifications 25-profile 26-settings 27-settings-full 28-help 29-terms">
+                    <button class="design-thumb" type="button">
+                        <img src="imags/designs/bank-alhamad/cover.jpg" alt="Bank Alhamad banking app home screen design" data-i18n-alt="designs.bank.alt" loading="lazy">
+                        <span class="design-zoom"><i class="fas fa-images"></i></span>
+                        <span class="design-badge"><i class="fas fa-layer-group"></i> <span data-i18n="designs.bank.count">114 screens</span></span>
+                    </button>
+                    <figcaption>
+                        <span class="project-meta" data-i18n="designs.bank.meta">UI/UX Design · Figma</span>
+                        <h3 data-i18n="designs.bank.title">Bank Alhamad Banking App</h3>
+                        <p data-i18n="designs.bank.text">A complete Arabic banking app I designed in Figma for desktop and mobile, in dark and light modes: onboarding and sign-up, card customization, a home dashboard, cards, activity, analytics, notifications, profile, and settings. Click to browse every screen.</p>
+                        <ul class="design-tags">
+                            <li><i class="fas fa-desktop"></i> <span data-i18n="designs.device.desktop">Desktop</span></li>
+                            <li><i class="fas fa-mobile-screen"></i> <span data-i18n="designs.device.mobile">Mobile</span></li>
+                            <li><i class="fas fa-moon"></i> <span data-i18n="designs.mode.dark">Dark</span></li>
+                            <li><i class="fas fa-sun"></i> <span data-i18n="designs.mode.light">Light</span></li>
+                        </ul>
+                    </figcaption>
+                </figure>
+
+                <figure class="design-card"
+                    data-gallery="imags/designs/okta"
+                    data-modes="light"
+                    data-desktop="01-sign-in.png"
+                    data-mobile="01-sign-in.png">
+                    <button class="design-thumb" type="button">
+                        <img src="imags/designs/okta/cover.jpg" alt="Okta sign-in page design" data-i18n-alt="designs.okta.alt" loading="lazy">
+                        <span class="design-zoom"><i class="fas fa-images"></i></span>
+                        <span class="design-badge"><i class="fas fa-layer-group"></i> <span data-i18n="designs.okta.count">2 screens</span></span>
+                    </button>
+                    <figcaption>
+                        <span class="project-meta" data-i18n="designs.meta">UI Design · Figma</span>
+                        <h3 data-i18n="designs.okta.title">Okta Sign-In</h3>
+                        <p data-i18n="designs.okta.text">An Arabic sign-in page for Okta, an education platform, designed in Figma for desktop and mobile: a photo panel beside the form, tabs to sign in by username, email, or phone number, remember me and forgot password, and single sign-on with Microsoft and Nafath.</p>
+                        <ul class="design-tags">
+                            <li><i class="fas fa-desktop"></i> <span data-i18n="designs.device.desktop">Desktop</span></li>
+                            <li><i class="fas fa-mobile-screen"></i> <span data-i18n="designs.device.mobile">Mobile</span></li>
+                        </ul>
+                    </figcaption>
+                </figure>
+
+                <figure class="design-card"
+                    data-gallery="imags/designs/wax-pro"
+                    data-modes="light"
+                    data-desktop="01-home 02-services 03-booking 04-contact"
+                    data-mobile="01-home 02-services 03-booking 04-contact">
+                    <button class="design-thumb" type="button">
+                        <img src="imags/designs/wax-pro/cover.jpg" alt="Wax Pro car wash website home page" data-i18n-alt="designs.wax.alt" loading="lazy">
+                        <span class="design-zoom"><i class="fas fa-images"></i></span>
+                        <span class="design-badge"><i class="fas fa-layer-group"></i> <span data-i18n="designs.wax.count">8 screens</span></span>
+                    </button>
+                    <figcaption>
+                        <span class="project-meta" data-i18n="designs.wax.meta">Web Design · Arabic RTL</span>
+                        <h3 data-i18n="designs.wax.title">Wax Pro Mobile Car Wash</h3>
+                        <p data-i18n="designs.wax.text">The pages of a right-to-left Arabic website for a mobile car wash in Jubail Industrial City: home, wash packages with a comparison, a booking form with a live price estimate, and contact. Click to browse every page on desktop and mobile.</p>
+                        <ul class="design-tags">
+                            <li><i class="fas fa-desktop"></i> <span data-i18n="designs.device.desktop">Desktop</span></li>
+                            <li><i class="fas fa-mobile-screen"></i> <span data-i18n="designs.device.mobile">Mobile</span></li>
+                        </ul>
+                    </figcaption>
+                </figure>
+
+                <figure class="design-card">
+                    <button class="design-thumb" type="button">
+                        <img src="imags/designs/dribbble.jpg" alt="Dribbble homepage design" data-i18n-alt="designs.dribbble.alt" loading="lazy">
+                        <span class="design-zoom"><i class="fas fa-magnifying-glass-plus"></i></span>
+                    </button>
+                    <figcaption>
+                        <span class="project-meta" data-i18n="designs.meta">UI Design · Figma</span>
+                        <h3 data-i18n="designs.dribbble.title">Dribbble Homepage</h3>
+                        <p data-i18n="designs.dribbble.text">A recreation of Dribbble's homepage: navigation, a hero with search and popular tags, category filters, and a grid of design shots.</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="design-card">
+                    <button class="design-thumb" type="button">
+                        <img src="imags/designs/youtube.jpg" alt="YouTube dark mode interface design" data-i18n-alt="designs.youtube.alt" loading="lazy">
+                        <span class="design-zoom"><i class="fas fa-magnifying-glass-plus"></i></span>
+                    </button>
+                    <figcaption>
+                        <span class="project-meta" data-i18n="designs.meta">UI Design · Figma</span>
+                        <h3 data-i18n="designs.youtube.title">YouTube Dark Mode</h3>
+                        <p data-i18n="designs.youtube.text">A dark-mode YouTube interface: sidebar navigation, topic chips, a video grid, and a Shorts row.</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="design-card">
+                    <button class="design-thumb" type="button">
+                        <img src="imags/designs/dashboard.jpg" alt="Insightly sales dashboard design" data-i18n-alt="designs.dashboard.alt" loading="lazy">
+                        <span class="design-zoom"><i class="fas fa-magnifying-glass-plus"></i></span>
+                    </button>
+                    <figcaption>
+                        <span class="project-meta" data-i18n="designs.meta">UI Design · Figma</span>
+                        <h3 data-i18n="designs.dashboard.title">Insightly Dashboard</h3>                        <p data-i18n="designs.dashboard.text">A sales dashboard for online stores: stat cards for revenue, orders, customers, and refunds, a weekly revenue chart, sales by channel, recent orders, and top products.</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="design-card">
+                    <button class="design-thumb" type="button">
+                        <img src="imags/designs/portfolio-ui.jpg" alt="Personal portfolio website design" data-i18n-alt="designs.portfolio.alt" loading="lazy">
+                        <span class="design-zoom"><i class="fas fa-magnifying-glass-plus"></i></span>
+                    </button>
+                    <figcaption>
+                        <span class="project-meta" data-i18n="designs.meta">UI Design · Figma</span>
+                        <h3 data-i18n="designs.portfolio.title">Personal Portfolio UI</h3>
+                        <p data-i18n="designs.portfolio.text">A dark, minimal portfolio website: a bold hero with call-to-action buttons and a portrait, a project grid with category tags, and a simple footer with social links.</p>
+                    </figcaption>
+                </figure>
+            </div>
         </div>
     </div>
-    
+
+    <dialog class="lightbox">
+        <button class="lightbox-close" type="button" aria-label="Close" data-i18n-aria-label="ui.close">
+            <i class="fas fa-xmark"></i>
+        </button>
+        <div class="lightbox-toolbar" hidden>
+            <div class="lightbox-switch" role="group">
+                <button type="button" data-device="desktop"><i class="fas fa-desktop"></i> <span data-i18n="designs.device.desktop">Desktop</span></button>
+                <button type="button" data-device="mobile"><i class="fas fa-mobile-screen"></i> <span data-i18n="designs.device.mobile">Mobile</span></button>
+            </div>
+            <div class="lightbox-switch" role="group">
+                <button type="button" data-mode="dark"><i class="fas fa-moon"></i> <span data-i18n="designs.mode.dark">Dark</span></button>
+                <button type="button" data-mode="light"><i class="fas fa-sun"></i> <span data-i18n="designs.mode.light">Light</span></button>
+            </div>
+        </div>
+        <div class="lightbox-stage">
+            <div class="lightbox-view"><img src="" alt=""></div>
+            <button class="lightbox-nav lightbox-prev" type="button" aria-label="Previous screen" data-i18n-aria-label="lightbox.prev" hidden>
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="lightbox-nav lightbox-next" type="button" aria-label="Next screen" data-i18n-aria-label="lightbox.next" hidden>
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+        <p class="lightbox-caption"><span class="lightbox-title"></span> <span class="lightbox-counter"></span></p>
+    </dialog>
+
+    <div class="contact" id="contact">
+        <div class="container">
+            <h2 data-i18n="contact.title">Contact Me</h2>
+            <div class="contact-info">
+                <a class="contact-item" href="mailto:zaferr41004@gmail.com">
+                    <span class="contact-icon"><i class="fas fa-envelope"></i></span>
+                    <span class="contact-text">
+                        <span class="contact-label" data-i18n="contact.emailLabel">Email</span>
+                        <span class="contact-value" dir="ltr">zaferr41004@gmail.com</span>
+                    </span>
+                </a>
+                <a class="contact-item" href="https://wa.me/966544740374" target="_blank" rel="noopener noreferrer">
+                    <span class="contact-icon"><i class="fab fa-whatsapp"></i></span>
+                    <span class="contact-text">
+                        <span class="contact-label" data-i18n="contact.whatsappLabel">WhatsApp</span>
+                        <span class="contact-value" dir="ltr">+966 54 474 0374</span>
+                    </span>
+                </a>
+                <a class="contact-item" href="https://www.linkedin.com/in/%D8%B8%D8%A7%D9%81%D8%B1-%D8%A3%D8%AD%D9%85%D8%AF-%D8%A7%D9%84%D8%AD%D9%85%D8%AF-5b80382a6/" target="_blank" rel="noopener noreferrer">
+                    <span class="contact-icon"><i class="fab fa-linkedin-in"></i></span>
+                    <span class="contact-text">
+                        <span class="contact-label" data-i18n="contact.linkedinLabel">LinkedIn</span>
+                        <span class="contact-value" data-i18n="contact.linkedinValue">View my profile</span>
+                    </span>
+                </a>
+                <div class="contact-item">
+                    <span class="contact-icon"><i class="fas fa-location-dot"></i></span>
+                    <span class="contact-text">
+                        <span class="contact-label" data-i18n="contact.locationLabel">Location</span>
+                        <span class="contact-value" data-i18n="contact.locationValue">Al-Ahsa, Saudi Arabia</span>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div class="footer">
         <div class="container">
-            <p>&copy; 2026 Dhafer Ahmed Alhamad. All rights reserved.</p> 
+            <p data-i18n="footer.text">&copy; 2026 Dhafer Ahmed Alhamad. All rights reserved.</p>
         </div>
     </div>
 
     <button class="theme-toggle" type="button" aria-label="Switch to light theme">
         <i class="fas fa-sun"></i>
     </button>
-    <button class="scroll-to-top" type="button" aria-label="Scroll to top">
+    <button class="scroll-to-top" type="button" aria-label="Scroll to top" data-i18n-aria-label="ui.scrollTop">
         <i class="fas fa-arrow-up"></i>
     </button>
 
@@ -199,6 +556,7 @@
         <div class="spinner"></div>
     </div>
 
+    <script src="translations.js"></script>
     <script src="main.js"></script>
 </body>
 </html>
